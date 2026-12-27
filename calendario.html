@@ -1,0 +1,73 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><title>Calendario</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"><style>
+:root{color-scheme:light dark;--ink:#142B35;--mu:#566A6E;--li:rgba(20,43,53,.16);--li2:rgba(20,43,53,.08);--pa:#fff;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--ink:#F0EDE4;--mu:#A3AFAE;--li:rgba(240,237,228,.2);--li2:rgba(240,237,228,.09);--pa:#22292B;--on:#142B35}}
+*{box-sizing:border-box;margin:0}html{background:transparent;height:100%}body{height:100%;background:transparent;color:var(--ink);font:500 1rem/1.35 Montserrat,"Segoe UI",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+body.f-marino{--ink:#F0EDE4;--mu:#A9B8B8;--li:rgba(240,237,228,.2);--li2:rgba(240,237,228,.09);--on:#142B35}
+#w{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1rem;text-align:center;border-radius:20px;overflow:hidden}
+.f-suave #w{background:var(--li2)}.f-marino #w{background:radial-gradient(120% 120% at 80% 0,#28545C,#142B35 62%)}
+.n{font-family:"Roboto Mono",ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;font-weight:400}.mu{color:var(--mu)}.ac{color:var(--at)}
+svg{display:block;overflow:visible}svg text{fill:var(--ink)}
+button,input{font:inherit;color:inherit;background:none;border:0}button{cursor:pointer}:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.g{fill:none;stroke-linecap:round}.halo{filter:drop-shadow(0 0 7px var(--a))}
+#aj{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--mu);opacity:.45;z-index:3;transition:opacity .2s}#aj svg{width:18px;height:18px}body:hover #aj{opacity:.8}#aj:hover,#aj[aria-expanded=true]{opacity:1;color:var(--ink);background:var(--li2)}
+#pn{position:absolute;right:8px;top:46px;max-height:calc(100% - 54px);width:min(292px,calc(100% - 16px));overflow:auto;background:var(--pa);border:1px solid var(--li);border-radius:16px;padding:14px;z-index:4;text-align:left;font-size:13px;box-shadow:0 16px 40px rgba(0,0,0,.28);scrollbar-width:thin}
+.f-marino #pn{--pa:#1B3640}#pn[hidden]{display:none}#pn p{color:var(--mu);margin:12px 0 6px;font-size:12px}#pn p:first-child{margin-top:0}
+.op{display:flex;flex-wrap:wrap;gap:6px}.op button{border:1px solid var(--li);border-radius:99px;padding:5px 11px;min-height:30px}.op button[aria-pressed=true]{border-color:var(--a);background:color-mix(in srgb,var(--a) 20%,transparent);font-weight:600}
+.op .co{width:30px;height:30px;padding:0;border-radius:50%;border:0;box-shadow:0 0 0 1px var(--li)}.op .co[aria-pressed=true]{box-shadow:0 0 0 2px var(--pa),0 0 0 4px var(--ink)}.op input[type=color]{width:30px;height:30px;padding:0;border-radius:50%;overflow:hidden;cursor:pointer;box-shadow:0 0 0 1px var(--li)}input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border:0}
+#pn input[type=text],#pn input[type=number]{width:100%;border:1px solid var(--li);border-radius:10px;padding:7px 10px}#pn .re{margin-top:14px;color:var(--mu);text-decoration:underline;text-underline-offset:3px;font-size:12px;padding:4px 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.ca{width:25rem;max-width:96%}header{display:flex;justify-content:space-between;align-items:center;text-align:left;margin-bottom:1.100rem;padding-left:.7rem}.ti{font-size:2rem;font-weight:300;letter-spacing:-.02em}header .n{font-size:1.050rem;margin-left:.2rem}nav{display:flex;gap:.3rem;align-items:center}nav button{width:2.100rem;height:2.100rem;border-radius:50%;display:grid;place-items:center;color:var(--mu)}nav button:hover{background:var(--li2);color:var(--ink)}nav svg{width:1.300rem}nav .ho{width:auto;padding:0 .8rem;border-radius:99px;font-size:.85rem;border:1px solid var(--li)}
+.re{display:grid;grid-template-columns:repeat(7,1fr);gap:.28rem 0;justify-items:center}.re>small{font-size:.8rem;font-weight:600;padding-bottom:.4rem}.re span{width:2.900rem;height:2.900rem;display:grid;place-items:center;align-content:center;border-radius:50%;position:relative}.re b{font-weight:500;font-size:1.050rem}.pa{color:color-mix(in srgb,var(--mu) 72%,transparent)}.fi:not(.pa):not(.hy){color:var(--at)}
+.re:not(.lu) .hy,.se .hy{background:linear-gradient(150deg,var(--b),var(--a));color:#142B35;box-shadow:0 0 1.500rem color-mix(in srgb,var(--a) 55%,transparent)}.hy b{font-weight:700}
+.re:not(.lu) span:not(.hy):not(:empty):hover{background:var(--li2)}
+.lu{gap:.2rem 0;margin-bottom:.8rem}.lu span{height:3.150rem}.lu svg{width:1.850rem}.lu b{font-size:.76rem;line-height:1.3}.lu .hy{color:var(--at)}.lu .hy svg{border-radius:50%;box-shadow:0 0 0 2px var(--a),0 0 1rem var(--a)}.lu .pa svg{opacity:.5}
+.se{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;margin-top:1.600rem}.se div{border-radius:99px;padding:1.100rem 0 1rem;display:grid;gap:.6rem;justify-items:center;box-shadow:inset 0 0 0 1px var(--li2)}.se small{font-size:.76rem}.se b{font-size:1.450rem;font-weight:400}.se i{width:.35rem;height:.35rem;border-radius:50%;background:var(--li)}.se .hy i{background:#142B35}.se .pa i{background:var(--a)}
+.ap .re:not(.lu) span{height:2.350rem;width:2.350rem}.ap header{margin-bottom:.7rem}
+.ce header nav{margin-right:1.500rem}
+</style></head><body><script>
+let ver=0;const W={celu:{mes:[400,365],lunas:[400,470],semana:[420,290]},bajo:{mes:[430,365],lunas:[430,470],semana:[430,290]},op:[{k:'estilo',t:'Estilo',v:[['mes','Mes'],['lunas','Fases de la luna'],['semana','Semana']],d:'mes'}],
+pinta(c,el){const h=AH(),y=h.getFullYear(),m=h.getMonth();W.dia=h.getDate();const s=c.estilo=='semana',b=s?new Date(y,m,h.getDate()-mod(h.getDay()-1,7)+ver*7):new Date(y,m+ver,1),Y=b.getFullYear(),M=b.getMonth(),
+  bt=(v,t,p)=>`<button data-m="${v}" aria-label="${t}" title="${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg></button>`,ju=new Date(Y,M,b.getDate()+3),se=1+Math.round((dias(new Date(ju.getFullYear(),0,4),ju)-3+mod(new Date(ju.getFullYear(),0,4).getDay()-1,7))/7),
+  cab=`<header><div><span class="ti">${cap(MES[M])}</span> <span class="n ac">${Y}</span>${s?`<div class="mu">Semana ${se}</div>`:''}</div><nav>${ver?'<button class="ho" data-m="0">Hoy</button>':''}${bt(-1,s?'Semana anterior':'Mes anterior','M14.500 6l-6 6 6 6')}${bt(1,s?'Semana siguiente':'Mes siguiente','M9.500 6l6 6-6 6')}</nav></header>`,D=['L','M','M','J','V','S','D'];
+  if(s)el.innerHTML=`<div class="ca">${cab}<div class="se">${[...Array(7)].map((_,i)=>{const d=new Date(Y,M,b.getDate()+i),z=dias(h,d);return`<div class="${z==0?'hy':z<0?'pa':''}"><small>${cap(DIA[d.getDay()].slice(0,3))}</small><b>${d.getDate()}</b><i></i></div>`}).join('')}</div></div>`;
+  else{const v=mod(b.getDay()-1,7),n=new Date(Y,M+1,0).getDate(),lu=c.estilo=='lunas',f=fase(+h);el.innerHTML=`<div class="ca">${lu?`<svg width="0" height="0" style="position:absolute"><defs>${deg('gl')}</defs></svg>`:''}${cab}<div class="re${lu?' lu':''}">${D.map((x,i)=>`<small class="${i>4?'ac':'mu'}">${x}</small>`).join('')}${'<span></span>'.repeat(v)}${[...Array(n)].map((_,i)=>{const d=new Date(Y,M,i+1,21),z=dias(h,d);return`<span class="${z==0?'hy':z<0?'pa':''}${(v+i)%7>4?' fi':''}"${z==0?' aria-current="date"':''}>${lu?`<svg viewBox="-13 -13 26 26" aria-hidden="true">${luna(fase(+d),11)}</svg>`:''}<b>${i+1}</b></span>`}).join('')}</div>${lu?`<div class="mu">Hoy: ${nomLuna(f).toLowerCase()}, ${Math.round((1-Math.cos(2*Math.PI*f))*50)} % iluminada</div>`:''}</div>`}
+  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=+b.dataset.m;ver=m?ver+m:0;dibuja();el.querySelector(`[data-m="${m||1}"]`)?.focus({focusVisible:false})})},
+tic(){if(AH().getDate()!=W.dia)dibuja()}};
+/* Base común de los widgets de ATLAS para Notion: fondo transparente, tema claro u oscuro según Notion y ajustes guardados en este navegador.
+   Cada widget define W={op:[ajustes propios],pinta(c,el,ancho,alto),tic?(c)} */
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),p2=n=>String(n).padStart(2,'0'),mod=(a,b)=>(a%b+b)%b,
+DIA=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],cap=t=>t[0].toUpperCase()+t.slice(1),
+AH=()=>window.FIJO?new Date(window.FIJO):new Date(),dias=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/864e5),
+PAL={cobre:['Cobre','#C18E5B','#EBCBA4'],mineral:['Verde mineral','#397E78','#8CCBC3'],duo:['Cobre y verde','#C18E5B','#4F9F97'],tinta:['Tinta','var(--ink)','var(--mu)']},LL='atlas-widget'+(location.protocol=='https:'&&/github\.io$/.test(location.host)?location.pathname+location.search:''), /* en la web cada dirección guarda sus propios ajustes */
+EST='M0-1L.2-.2 1 0 .2.2 0 1-.2.2-1 0-.2-.2Z',
+/* Punto en un círculo de radio r; f es la vuelta de 0 a 1 desde arriba */
+pu=(r,f)=>[r*Math.sin(f*2*Math.PI),-r*Math.cos(f*2*Math.PI)],
+arco=(r,f)=>{f=Math.min(.9999,Math.max(0,f));const[x,y]=pu(r,f);return`M0 ${-r}A${r} ${r} 0 ${f>.5?1:0} 1 ${x.toFixed(2)} ${y.toFixed(2)}`},
+deg=(id,o='x1="0" y1="0" x2="1" y2="1"')=>`<linearGradient id="${id}" ${o}><stop stop-color="var(--b)"/><stop offset="1" stop-color="var(--a)"/></linearGradient>`,
+/* Fase real de la luna: 0 nueva, .5 llena */
+fase=d=>mod((d-Date.UTC(2000,0,6,18,14))/864e5,29.530588)/29.530588,
+luna=(p,r)=>{const x=(r*Math.abs(Math.cos(2*Math.PI*p))).toFixed(2),c=p<.5;return`<circle r="${r}" fill="var(--li2)" stroke="var(--li)" stroke-width="1"/><path d="M0 ${-r}A${r} ${r} 0 0 ${c?1:0} 0 ${r}A${x} ${r} 0 0 ${c?(p<.25?0:1):(p<.75?0:1)} 0 ${-r}Z" fill="url(#gl)"/>`},
+nomLuna=p=>['Luna nueva','Luna creciente','Cuarto creciente','Gibosa creciente','Luna llena','Gibosa menguante','Cuarto menguante','Luna menguante'][Math.round(p*8)%8];
+const COM=[{k:'color',t:'Color',color:1,d:'cobre'},{k:'tam',t:'Tamaño',v:[['.86','Chico'],['1','Normal'],['1.14','Grande']],d:'1'},{k:'fondo',t:'Fondo',v:[['no','Sin fondo'],['suave','Suave'],['marino','Azul marino']],d:'no'}];
+let C={},K=null;
+/* La dirección puede traer el diseño: reloj.html?estilo=horizonte&color=mineral */
+function ini(){const q=new URLSearchParams(location.search);for(const o of OP){const v=q.get(o.k);C[o.k]=v!=null&&(!o.v||o.v.some(x=>x[0]==v))?(o.num?String(Math.min(o.num[1],Math.max(o.num[0],Math.round(+v)||+o.d))):v.slice(0,60)):o.d}}
+function lee(){ini();try{const g=JSON.parse(localStorage.getItem(LL)||'{}');for(const o of OP)if(o.k in g&&(!o.v||o.v.some(v=>v[0]==g[o.k])))C[o.k]=g[o.k]}catch{}}
+function pon(k,v){C[k]=v;try{localStorage.setItem(LL,JSON.stringify(C))}catch{}aplica();panel()}
+function aplica(){const s=document.documentElement.style,q=PAL[C.color],a=q?q[1]:/^#[\da-f]{6}$/i.test(C.color)?C.color:'#C18E5B';s.setProperty('--a',a);s.setProperty('--b',q?q[2]:`color-mix(in srgb,${a} 55%,white)`);document.body.style.setProperty('--at',`color-mix(in srgb,${a} 62%,var(--ink))`);
+  document.body.className='f-'+C.fondo;dibuja()}
+function dibuja(){const w=innerWidth,h=innerHeight;if(!w||!h)return;const ce=w<460&&h<420&&w/h>1.05&&W.celu?.[C.estilo],z=ce||h<420&&w/h>1.4&&W.bajo?.[C.estilo];document.body.classList.toggle('ap',!!z);document.body.classList.toggle('ce',!!ce); /* celu: lo mismo para el ancho de un celular */ /* bajo: medidas [ancho, alto] del acomodo de poca altura, con el dibujo a la izquierda */
+  K=z?Math.min(1.5,Math.max(.6,Math.min(w/z[0],h/z[1])*C.tam)):Math.min(1.5,Math.max(.6,Math.min(w/440,h/480)))*C.tam;document.documentElement.style.fontSize=16*(z?Math.min(K,w/z[0]*1.08,h/z[1]*1.08):Math.min(K,w/330,h/390))+'px';W.pinta(C,$('w'),w,h)}
+function panel(){const P=$('pn'),f=document.activeElement?.dataset?.f;P.innerHTML=OP.map((o,i)=>`<p id="l${i}">${o.t}</p>`+(o.color?`<div class="op" role="group" aria-labelledby="l${i}">${Object.entries(PAL).map(([k,q])=>`<button class="co" data-o="${i}" data-v="${k}" data-f="${i}${k}" aria-pressed="${C.color==k}" aria-label="${q[0]}" title="${q[0]}" style="background:linear-gradient(135deg,${q[1]} 50%,${q[2]} 50%)"></button>`).join('')}<input type="color" data-o="${i}" value="${PAL[C.color]?'#8E6BA8':esc(C.color)}" aria-label="Otro color" title="Otro color"></div>`:
+  o.v?`<div class="op" role="group" aria-labelledby="l${i}">${o.v.map(v=>`<button data-o="${i}" data-v="${v[0]}" data-f="${i}${v[0]}" aria-pressed="${C[o.k]==v[0]}">${v[1]}</button>`).join('')}</div>`:
+  `<input type="${o.num?'number':'text'}" ${o.num?`min="${o.num[0]}" max="${o.num[1]}"`:`maxlength="${o.max||40}"`} data-o="${i}" value="${esc(C[o.k])}" placeholder="${o.ph||''}" aria-labelledby="l${i}">`)).join('')+'<button class="re">Volver al diseño original</button>';if(f)P.querySelector(`[data-f="${f}"]`)?.focus()}
+const OP=[...W.op,...COM];
+document.body.innerHTML='<main id="w"></main><button id="aj" aria-label="Personalizar" title="Personalizar" aria-expanded="false" aria-controls="pn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button><section id="pn" hidden aria-label="Personalizar"></section>';
+const abre=v=>{$('pn').hidden=!v;$('aj').setAttribute('aria-expanded',v)};
+$('aj').onclick=()=>{panel();abre($('pn').hidden)};
+$('pn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.className=='re'){ini();try{localStorage.removeItem(LL)}catch{}aplica();panel();return}pon(OP[b.dataset.o].k,b.dataset.v)});
+$('pn').addEventListener('change',e=>{const i=e.target.closest('input');if(!i)return;const o=OP[i.dataset.o];let v=i.value.trim();if(o.num)v=String(Math.min(o.num[1],Math.max(o.num[0],Math.round(+v)||+o.d)));pon(o.k,v)});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('pn').hidden){abre(0);$('aj').focus()}});addEventListener('pointerdown',e=>{if(!e.target.closest('#pn,#aj'))abre(0)});
+let tr;addEventListener('resize',()=>{clearTimeout(tr);tr=setTimeout(dibuja,60)});
+lee();aplica();if(W.tic){setInterval(()=>W.tic(C),1000)}
+</script></body></html>
